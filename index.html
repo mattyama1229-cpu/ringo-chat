@@ -7,28 +7,25 @@ html,body{height:100%;overflow:hidden}
 body{font:15px/1.45 -apple-system,"Hiragino Sans",sans-serif;background:var(--bg);color:var(--tx)}
 [hidden]{display:none!important}
 button{border:0;border-radius:12px;padding:12px;background:var(--hv);color:var(--tx);cursor:pointer;transition:.15s}button:active{transform:scale(.94)}
-.pri{background:var(--g);color:#fff;font-weight:700;box-shadow:0 4px 12px #06c75544}.out{width:100%;margin-top:16px;background:#ffe3e0;color:#c0392b}
+.pri{background:var(--g);color:#fff;font-weight:700;box-shadow:0 4px 12px #06c75544}.out{width:100%;margin-top:12px;background:#ffe3e0;color:#c0392b}.delbtn{width:100%;margin-top:6px;background:#ff3b30;color:#fff;font-weight:700}
 input{width:100%;padding:12px 14px;border:1px solid var(--ln);border-radius:14px;font-size:16px;background:var(--in);color:var(--tx);transition:.2s}
 input:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px #06c75533}
+.pw-wrap{position:relative;width:100%}.pw-wrap input{padding-right:44px}.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;padding:6px 8px;font-size:16px}
 small{color:var(--mu);font-size:12px}
 .av{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:#b7e4c7}.av.s{width:32px;height:32px}.av.xl{width:96px;height:96px;box-shadow:0 4px 14px #0003}
 .aw{position:relative;flex:none}.dot{position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:#9aa8a0;border:2px solid var(--cd)}.dot.on{background:#2ecc71;animation:pl 2s infinite}
-.ap{display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#ffd6d6,#ffb3b3)}
-.pt-av{display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#a8edea,#fed6e3)}
+.ap{display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#ffd6d6,#ffb3b3)}.pt-av{display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#a8edea,#fed6e3)}
 #auth{height:100%;display:grid;place-items:center;background:var(--hd);padding:16px;overflow:auto}
-.card{background:var(--cd);border-radius:28px;padding:28px 24px;width:min(400px,100%);display:grid;gap:12px;text-align:center;box-shadow:0 20px 50px #0003;animation:up .5s}
-.logo{font-size:52px;animation:fl 3s ease-in-out infinite}#err{color:#d33;font-size:13px;min-height:18px}
+.card{background:var(--cd);border-radius:28px;padding:26px 22px;width:min(400px,100%);display:grid;gap:11px;text-align:center;box-shadow:0 20px 50px #0003;animation:up .5s}
+.logo{font-size:48px;animation:fl 3s ease-in-out infinite}#err{color:#d33;font-size:13px;min-height:18px}
 .atabs{display:flex;gap:6px;background:var(--hv);padding:4px;border-radius:14px}
-.atabs button{flex:1;padding:9px;border-radius:10px;background:transparent;font-size:14px;font-weight:700;color:var(--mu)}
-.atabs button.on{background:var(--cd);color:var(--g);box-shadow:0 2px 8px #0001}
-.quick-box{background:var(--hv);border:1px dashed var(--g);border-radius:16px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
-.quick-box button{padding:8px 12px;font-size:12px;flex:none}
+.atabs button{flex:1;padding:9px;border-radius:10px;background:transparent;font-size:14px;font-weight:700;color:var(--mu)}.atabs button.on{background:var(--cd);color:var(--g);box-shadow:0 2px 8px #0001}
+.quick-box{background:var(--hv);border:1px dashed var(--g);border-radius:16px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}.quick-box button{padding:8px 12px;font-size:12px;flex:none}
 #app{height:100dvh;max-width:820px;margin:auto;display:flex;flex-direction:column;background:var(--cd);box-shadow:0 0 40px #0002}
 header{display:flex;gap:12px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--hd);color:#fff}
 header .av{border:2px solid #fff}header small{color:#e6ffee;display:block}
 .sb{padding:0 12px 10px;background:var(--hd);display:grid;gap:8px}.sb input{border:0;border-radius:99px;background:#ffffffe6;color:#1c2b21}
-.pbar{display:flex;gap:8px}
-.pbar button{flex:1;padding:8px 10px;border-radius:99px;background:#ffffff30;color:#fff;font-size:13px;font-weight:700;backdrop-filter:blur(4px)}
+.pbar{display:flex;gap:8px}.pbar button{flex:1;padding:8px 10px;border-radius:99px;background:#ffffff30;color:#fff;font-size:13px;font-weight:700}
 main{flex:1;overflow:auto}
 nav{display:flex;border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom);background:var(--cd)}
 nav button{flex:1;border-radius:0;background:none;position:relative;display:grid;font-size:20px;color:var(--mu)}nav span{font-size:11px}nav .on{color:var(--g);font-weight:700}
@@ -40,11 +37,8 @@ nav .on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px
 h3{padding:14px 16px 4px;font-size:12px;letter-spacing:.05em;color:var(--d)}.set{padding:16px;display:grid;gap:8px}.pf{display:grid;justify-items:center;gap:4px}
 #room{position:fixed;inset:0;max-width:820px;margin:auto;background:var(--rb) radial-gradient(#0000000d 1px,transparent 1px) 0 0/18px 18px;display:flex;flex-direction:column;transform:translateX(100vw);visibility:hidden;transition:transform .3s,visibility .3s;z-index:5}#room.open{transform:none;visibility:visible}
 .rh{display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:var(--hd);color:#fff;box-shadow:0 2px 10px #0002}.rh small{color:#e6ffee;display:block}
-.rh .bk{background:none;color:#fff;font-size:26px;padding:4px 10px;flex:none}
-.rh-info{flex:1;min-width:0;cursor:pointer}
-.rh-acts{display:flex;gap:6px;align-items:center;flex:none}
-.rh-acts button{background:#ffffff28;color:#fff;font-size:15px;padding:8px 11px;border-radius:99px;font-weight:700}
-.rh-acts button.live{background:#ff3b30;animation:pl 1.5s infinite}
+.rh .bk{background:none;color:#fff;font-size:26px;padding:4px 10px;flex:none}.rh-info{flex:1;min-width:0;cursor:pointer}
+.rh-acts{display:flex;gap:6px;align-items:center;flex:none}.rh-acts button{background:#ffffff28;color:#fff;font-size:14px;padding:8px 11px;border-radius:99px;font-weight:700}.rh-acts button.live{background:#ff3b30;animation:pl 1.5s infinite}
 #msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
 .ds{align-self:center;background:#0000002e;color:#fff;font-size:11px;padding:3px 12px;border-radius:99px}
 .m{display:flex;gap:6px;align-items:flex-end;max-width:85%;animation:pop .25s}.m.me{align-self:flex-end;flex-direction:row-reverse}.m.gp{margin-top:-7px}
@@ -56,89 +50,59 @@ h3{padding:14px 16px 4px;font-size:12px;letter-spacing:.05em;color:var(--d)}.set
 #modal{position:fixed;inset:0;background:#0006;backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .sheet{background:var(--cd);border-radius:24px 24px 0 0;width:min(480px,100%);max-height:85dvh;overflow-y:auto;padding:20px 20px calc(20px + env(safe-area-inset-bottom));display:grid;gap:10px;justify-items:center;animation:up .25s}.sheet button{width:100%}.em{display:flex;gap:6px;width:100%}.em button{flex:1;font-size:24px}
 .icons{display:flex;gap:6px;width:100%}.icons button{flex:1;font-size:22px;padding:8px}.icons button.sel{background:var(--g);color:#fff}
-.mlist{width:100%;max-height:200px;overflow-y:auto;border:1px solid var(--ln);border-radius:14px;padding:6px;display:grid;gap:4px;text-align:left}
-.mchk{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;cursor:pointer}.mchk:hover{background:var(--hv)}
-.mchk input[type=checkbox]{width:18px;height:18px;accent-color:var(--g)}
-.code-pill{background:var(--hv);border:1px dashed var(--g);border-radius:14px;padding:10px 14px;width:100%;display:flex;align-items:center;justify-content:space-between}
-.code-pill b{font-family:monospace;font-size:18px;letter-spacing:2px;color:var(--d)}
-.code-pill button{width:auto;padding:6px 12px;font-size:12px}
-
-#callbar,#ringbar{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(780px,calc(100% - 20px));border-radius:18px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:30;box-shadow:0 10px 30px #0004;animation:up .25s}
-#callbar{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border:1px solid #334155}
-#ringbar{background:linear-gradient(135deg,#06c755,#049a42);color:#fff;border:2px solid #fff}
-.cb-info{min-width:0;flex:1}.cb-info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cb-info small{color:#cbd5e1;font-size:11px;display:block}
-#ringbar .cb-info small{color:#e6ffee}
-.cb-btns{display:flex;gap:6px;flex:none}
-.cb-btns button{padding:8px 12px;border-radius:99px;font-size:12px;font-weight:700}
-.btn-mute{background:#334155;color:#fff}.btn-mute.on{background:#f59e0b;color:#111}
-.btn-end{background:#ef4444;color:#fff}
-.btn-ans{background:#fff;color:#049a42}.btn-rej{background:#00000033;color:#fff}
+.mlist{width:100%;max-height:190px;overflow-y:auto;border:1px solid var(--ln);border-radius:14px;padding:6px;display:grid;gap:4px;text-align:left}
+.mchk{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;cursor:pointer}.mchk:hover{background:var(--hv)}.mchk input[type=checkbox]{width:18px;height:18px;accent-color:var(--g)}
+.code-pill{background:var(--hv);border:1px dashed var(--g);border-radius:14px;padding:10px 14px;width:100%;display:flex;align-items:center;justify-content:space-between}.code-pill b{font-family:monospace;font-size:18px;letter-spacing:2px;color:var(--d)}.code-pill button{width:auto;padding:6px 12px;font-size:12px}
+.vmsg{display:flex;align-items:center;gap:8px;min-width:160px}.vplay{width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;padding:0;font-size:14px;flex:none}.me .vplay{background:#10260f;color:#8de055}.vwave{flex:1;font-size:13px;font-weight:700}.vwave small{display:block;font-size:11px;font-weight:400;opacity:.8}
+#wt-deck{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:12px 14px;border-bottom:1px solid #334155;display:grid;gap:10px;z-index:6}
+.wt-status b{display:block;font-size:14px;color:#4ade80}.wt-status small{color:#cbd5e1;font-size:12px;display:block}
+.wt-actions{display:flex;gap:8px}.wt-ptt{flex:1;background:linear-gradient(135deg,#06c755,#10b981);color:#fff;font-weight:700;font-size:15px;padding:13px;border-radius:16px}.wt-ptt.rec{background:#ef4444;animation:pl 1.2s infinite}.wt-end{background:#ef4444;color:#fff;font-weight:700;padding:13px 14px;border-radius:16px;flex:none}
+#ringbar{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(780px,calc(100% - 20px));border-radius:18px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:30;box-shadow:0 10px 30px #0004;background:linear-gradient(135deg,#06c755,#049a42);color:#fff;border:2px solid #fff}
+.cb-info{min-width:0;flex:1}.cb-info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cb-info small{color:#e6ffee;font-size:11px;display:block}
+.cb-btns{display:flex;gap:6px;flex:none}.cb-btns button{padding:8px 12px;border-radius:99px;font-size:12px;font-weight:700}.btn-ans{background:#fff;color:#049a42}.btn-rej{background:#00000033;color:#fff}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}@keyframes pop{from{opacity:0;transform:scale(.9)}}@keyframes fl{50%{transform:translateY(-8px) rotate(-6deg)}}@keyframes bl{50%{opacity:.2}}@keyframes pl{to{box-shadow:0 0 0 7px #2ecc7100}}
 </style></head><body>
 
-<div id="callbar" hidden>
-  <div class="cb-info">
-    <b id="cb-title">📞 通話中</b>
-    <small id="cb-sub">接続待機中...</small>
-  </div>
-  <div class="cb-btns">
-    <button id="cb-mute" class="btn-mute">🎤 ミュート</button>
-    <button id="cb-end" class="btn-end">📵 切断</button>
-  </div>
-</div>
-
 <div id="ringbar" hidden>
-  <div class="cb-info">
-    <b id="rb-title">📞 着信中...</b>
-    <small id="rb-sub">音声通話の招待が届いています</small>
-  </div>
-  <div class="cb-btns">
-    <button id="rb-ans" class="btn-ans">応答</button>
-    <button id="rb-rej" class="btn-rej">拒否</button>
-  </div>
+  <div class="cb-info"><b id="rb-title">📻 トランシーバー着信中...</b><small id="rb-sub">音声通話の呼び出しが届いています</small></div>
+  <div class="cb-btns"><button id="rb-ans" class="btn-ans">応答する</button><button id="rb-rej" class="btn-rej">閉じる</button></div>
 </div>
-<div id="audios" hidden></div>
+<audio id="wt-player" playsinline hidden></audio>
+<input id="wt-file" type="file" accept="audio/*" capture="microphone" hidden>
 
 <div id="auth">
   <div class="card">
     <div class="logo">🍎</div>
     <h2>りんごチャット</h2>
     <div id="quick-login" class="quick-box" hidden>
-      <div>
-        <small>前回のプロフィール</small><br>
-        <b id="ql-name"></b> <small id="ql-id"></small>
-      </div>
-      <button id="ql-btn" class="pri">そのまま入る</button>
+      <div><small>前回のアカウント</small><br><b id="ql-name"></b> <small id="ql-id"></small></div>
+      <button id="ql-btn" class="pri">再ログイン</button>
     </div>
     <div class="atabs">
-      <button id="tab-reg" class="on">新しく始める</button>
-      <button id="tab-log">IDを引き継ぐ</button>
+      <button id="tab-reg" class="on">新規登録</button>
+      <button id="tab-log">ログイン</button>
     </div>
     <div id="pane-reg" style="display:grid;gap:10px">
       <input id="rn" placeholder="ニックネーム">
       <input id="ri" placeholder="ユーザーID (英小文字/数字/_ 3〜20)" autocapitalize="off">
-      <button id="go" class="pri">はじめる</button>
+      <div class="pw-wrap"><input id="rp" type="password" placeholder="パスワードを決める (4文字以上)"><button type="button" class="pw-eye" data-eye="rp">👁️</button></div>
+      <button id="go" class="pri">登録してはじめる</button>
     </div>
     <div id="pane-log" style="display:grid;gap:10px" hidden>
       <input id="li" placeholder="登録したユーザーID" autocapitalize="off">
-      <button id="lgo" class="pri">このIDで入室する</button>
+      <div class="pw-wrap"><input id="lp" type="password" placeholder="パスワード (未設定なら新規設定も可)"><button type="button" class="pw-eye" data-eye="lp">👁️</button></div>
+      <button id="lgo" class="pri">ログインする</button>
     </div>
-    <small>このブラウザに自動保存されます</small>
+    <small>このブラウザに自動ログインされます</small>
     <p id="err"></p>
   </div>
 </div>
 
 <div id="app" hidden>
-  <header>
-    <img id="hav" class="av">
-    <div><b id="hn"></b><small id="hi"></small></div>
-  </header>
+  <header><img id="hav" class="av"><div><b id="hn"></b><small id="hi"></small></div></header>
   <div class="sb">
     <input id="q" placeholder="🔍 ユーザーID・名前・パーティー検索" autocapitalize="off">
-    <div class="pbar">
-      <button id="btn-new-party">＋ パーティー作成</button>
-      <button id="btn-join-party">🔑 コードで参加</button>
-    </div>
+    <div class="pbar"><button id="btn-new-party">＋ パーティー作成</button><button id="btn-join-party">🔑 コードで参加</button></div>
   </div>
   <main id="main"></main>
   <nav>
@@ -151,14 +115,12 @@ h3{padding:14px 16px 4px;font-size:12px;letter-spacing:.05em;color:var(--d)}.set
 <section id="room">
   <div class="rh">
     <button id="back" class="bk">‹</button>
-    <div class="rh-info" id="rh-info">
-      <b id="rt"></b>
-      <small id="rs"></small>
-    </div>
-    <div class="rh-acts">
-      <button id="btn-party-info" hidden title="パーティー情報・招待">👥</button>
-      <button id="btn-call" title="音声通話">📞 通話</button>
-    </div>
+    <div class="rh-info" id="rh-info"><b id="rt"></b><small id="rs"></small></div>
+    <div class="rh-acts"><button id="btn-party-info" hidden title="パーティー管理">👥</button><button id="btn-call" title="トランシーバー通話">📻 通話</button></div>
+  </div>
+  <div id="wt-deck" hidden>
+    <div class="wt-status"><b id="wt-title">📻 トランシーバー通話中（自動再生ON）</b><small id="wt-sub">下のボタンを押して話すと相手の端末で自動再生されます</small></div>
+    <div class="wt-actions"><button id="wt-ptt" class="wt-ptt">🎙️ 録音して話す</button><button id="wt-end" class="wt-end">📵 終了</button></div>
   </div>
   <div id="msgs"></div>
   <div id="ty"></div>
@@ -185,11 +147,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>
 const E=['👍','❤️','😂','😭','🎉'],PARTY_ICONS=['🎉','🎮','🍎','⭐','🔥','💬'],fmtN=n=>n>99?'99+':n;
 const EM={'auth/operation-not-allowed':'Firebaseで「匿名」認証を有効にしてください','auth/admin-restricted-operation':'Firebaseで「匿名」認証を有効にしてください'};
 
-const LS_SESSION='apple_chat_session_uid';
-const LS_LOGOUT='apple_chat_logged_out';
-const LS_LAST_HANDLE='apple_chat_last_handle';
-const LS_LAST_NAME='apple_chat_last_name';
-
+const LS_SESSION='apple_chat_session_uid',LS_LOGOUT='apple_chat_logged_out',LS_LAST_HANDLE='apple_chat_last_handle',LS_LAST_NAME='apple_chat_last_name';
 let me,U={},P={},F=new Set,B=new Set,D={},PT={},G=[],RM=[],TY={},tab='chat',cur=null,ru=[],unsubs=[],sm=null,st0=1,lt=0;
 
 const av=u=>u?.photo||'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><rect width="8" height="8" fill="#b7e4c7"/><circle cx="4" cy="3" r="1.6" fill="#fff"/><path d="M1 8a3 3 0 016 0z" fill="#fff"/></svg>');
@@ -206,30 +164,23 @@ const rp=()=>cur.kind=='g'?['servers','apple','messages']:cur.kind=='p'?['partie
 const ML=()=>(cur.kind=='g'?G:RM).filter(m=>!B.has(m.from));
 const claim=(uid,h,old)=>runTransaction(db,async t=>{const r=doc(db,'userIds',h);const s=await t.get(r);if(s.exists()&&s.data().uid!=uid)throw Error('そのユーザーIDは既に使われています');if(!s.exists())t.set(r,{uid});if(old)t.delete(doc(db,'userIds',old))});
 
+// パスワード表示切替
+document.addEventListener('click',e=>{const b=e.target.closest('[data-eye]');if(!b)return;const inp=$('#'+b.dataset.eye);if(inp)inp.type=inp.type=='password'?'text':'password'});
+
+// ---- 認証（新規登録＆ログイン時のパスワード設定＋再ログイン対応） ----
 function switchAuthTab(mode){
-  $('#tab-reg').classList.toggle('on',mode=='reg');
-  $('#tab-log').classList.toggle('on',mode=='log');
-  $('#pane-reg').hidden=mode!='reg';
-  $('#pane-log').hidden=mode!='log';
-  $('#err').textContent='';
+  $('#tab-reg').classList.toggle('on',mode=='reg');$('#tab-log').classList.toggle('on',mode=='log');
+  $('#pane-reg').hidden=mode!='reg';$('#pane-log').hidden=mode!='log';$('#err').textContent='';
 }
-$('#tab-reg').onclick=()=>switchAuthTab('reg');
-$('#tab-log').onclick=()=>switchAuthTab('log');
+$('#tab-reg').onclick=()=>switchAuthTab('reg');$('#tab-log').onclick=()=>switchAuthTab('log');
 
 function refreshQuickLogin(){
-  const lh=localStorage.getItem(LS_LAST_HANDLE);
-  const ln=localStorage.getItem(LS_LAST_NAME);
-  if(lh){
-    $('#quick-login').hidden=false;
-    $('#ql-name').textContent=ln||lh;
-    $('#ql-id').textContent='@'+lh;
-    $('#li').value=lh;
-  }else{
-    $('#quick-login').hidden=true;
-  }
+  const lh=localStorage.getItem(LS_LAST_HANDLE),ln=localStorage.getItem(LS_LAST_NAME);
+  if(lh){$('#quick-login').hidden=false;$('#ql-name').textContent=ln||lh;$('#ql-id').textContent='@'+lh;$('#li').value=lh;}
+  else $('#quick-login').hidden=true;
 }
 
-async function loginByHandle(handleInput){
+async function loginByHandle(handleInput,passInput,fromQuick=false){
   const h=handleInput.trim().toLowerCase();
   if(!/^[a-z0-9_]{3,20}$/.test(h))throw Error('ユーザーIDを正しく入力してください');
   const u=auth.currentUser||(await signInAnonymously(auth)).user;
@@ -237,103 +188,79 @@ async function loginByHandle(handleInput){
   if(!idSnap.exists())throw Error('そのユーザーIDは見つかりません');
   const targetUid=idSnap.data().uid;
   const userSnap=await getDoc(doc(db,'users',targetUid));
-  if(!userSnap.exists())throw Error('プロフィールデータが見つかりません');
-  const uData=userSnap.data();
-  localStorage.removeItem(LS_LOGOUT);
-  localStorage.setItem(LS_SESSION,targetUid);
-  localStorage.setItem(LS_LAST_HANDLE,uData.handle);
-  localStorage.setItem(LS_LAST_NAME,uData.name);
-  unsubs.forEach(f=>f());unsubs=[];
-  me=targetUid;
-  start();
+  if(!userSnap.exists())throw Error('アカウントデータが見つかりません');
+  const uData=userSnap.data(),pw=(passInput||'').trim();
+  if(uData.pass){
+    if(uData.pass!==pw)throw Error(fromQuick?'パスワードを入力してログインしてください':'パスワードが違います');
+  }else if(pw){
+    if(pw.length<4)throw Error('パスワードは4文字以上で設定してください');
+    await updateDoc(doc(db,'users',targetUid),{pass:pw});
+  }
+  localStorage.removeItem(LS_LOGOUT);localStorage.setItem(LS_SESSION,targetUid);
+  localStorage.setItem(LS_LAST_HANDLE,uData.handle);localStorage.setItem(LS_LAST_NAME,uData.name);
+  unsubs.forEach(f=>f());unsubs=[];me=targetUid;start();
 }
 
-$('#ql-btn').onclick=async()=>{$('#err').textContent='';try{
-  await loginByHandle(localStorage.getItem(LS_LAST_HANDLE)||'');
-}catch(x){
-  switchAuthTab('log');
-  $('#err').textContent=EM[x.code]||x.message;
-}};
-
-$('#lgo').onclick=async()=>{$('#err').textContent='';try{
-  await loginByHandle($('#li').value);
-}catch(x){$('#err').textContent=EM[x.code]||x.message}};
+$('#ql-btn').onclick=async()=>{$('#err').textContent='';try{await loginByHandle(localStorage.getItem(LS_LAST_HANDLE)||'','',true)}catch(x){switchAuthTab('log');$('#err').textContent=EM[x.code]||x.message}};
+$('#lgo').onclick=async()=>{$('#err').textContent='';try{await loginByHandle($('#li').value,$('#lp').value)}catch(x){$('#err').textContent=EM[x.code]||x.message}};
 
 $('#go').onclick=async()=>{$('#err').textContent='';try{
-  const n=$('#rn').value.trim(),h=$('#ri').value.trim().toLowerCase();
+  const n=$('#rn').value.trim(),h=$('#ri').value.trim().toLowerCase(),pw=$('#rp').value.trim();
   if(!n||!/^[a-z0-9_]{3,20}$/.test(h))throw Error('ニックネームと、3〜20文字の英小文字/数字/_のIDを入力してください');
+  if(pw.length<4)throw Error('パスワードを4文字以上で決めてください');
   const u=auth.currentUser||(await signInAnonymously(auth)).user;
   await claim(u.uid,h,null);
-  await setDoc(doc(db,'users',u.uid),{name:n,handle:h,photo:'',groupRead:serverTimestamp(),created:serverTimestamp()});
-  localStorage.removeItem(LS_LOGOUT);
-  localStorage.setItem(LS_SESSION,u.uid);
-  localStorage.setItem(LS_LAST_HANDLE,h);
-  localStorage.setItem(LS_LAST_NAME,n);
-  unsubs.forEach(f=>f());unsubs=[];
-  me=u.uid;
-  start();
+  await setDoc(doc(db,'users',u.uid),{name:n,handle:h,pass:pw,photo:'',groupRead:serverTimestamp(),created:serverTimestamp()});
+  localStorage.removeItem(LS_LOGOUT);localStorage.setItem(LS_SESSION,u.uid);
+  localStorage.setItem(LS_LAST_HANDLE,h);localStorage.setItem(LS_LAST_NAME,n);
+  unsubs.forEach(f=>f());unsubs=[];me=u.uid;start();
 }catch(x){$('#err').textContent=EM[x.code]||x.message}};
 
 onAuthStateChanged(auth,u=>{
   unsubs.forEach(f=>f());unsubs=[];
   if(localStorage.getItem(LS_LOGOUT)==='1'||!u){
-    me=null;
-    $('#app').hidden=true;
-    $('#auth').hidden=false;
-    refreshQuickLogin();
+    me=null;$('#app').hidden=true;$('#auth').hidden=false;refreshQuickLogin();
     if(localStorage.getItem(LS_LAST_HANDLE))switchAuthTab('log');
     return;
   }
-  me=localStorage.getItem(LS_SESSION)||u.uid;
-  localStorage.setItem(LS_SESSION,me);
-  start();
+  me=localStorage.getItem(LS_SESSION)||u.uid;localStorage.setItem(LS_SESSION,me);start();
 });
 
 function start(){
   const L=(q,f)=>unsubs.push(onSnapshot(q,f,console.error)),C=collection;
   L(C(db,'users'),s=>{
     U={};s.forEach(d=>U[d.id]=d.data());
-    if(!U[me]){
-      $('#app').hidden=true;$('#auth').hidden=false;refreshQuickLogin();
-      return;
-    }
-    localStorage.setItem(LS_LAST_HANDLE,U[me].handle);
-    localStorage.setItem(LS_LAST_NAME,U[me].name);
-    $('#auth').hidden=true;$('#app').hidden=false;
-    draw();
+    if(!U[me]){$('#app').hidden=true;$('#auth').hidden=false;refreshQuickLogin();return;}
+    localStorage.setItem(LS_LAST_HANDLE,U[me].handle);localStorage.setItem(LS_LAST_NAME,U[me].name);
+    $('#auth').hidden=true;$('#app').hidden=false;draw();
   });
   L(C(db,'presence'),s=>{P={};s.forEach(d=>P[d.id]=d.data());draw()});
   L(query(C(db,'friendships'),where('owner','==',me)),s=>{F=new Set(s.docs.map(d=>d.data().friend));draw()});
   L(query(C(db,'blocks'),where('owner','==',me)),s=>{B=new Set(s.docs.map(d=>d.data().target));draw()});
   L(query(C(db,'directMessages'),where('members','array-contains',me)),s=>{D={};s.forEach(d=>D[d.id]=d.data());checkIncomingCalls();draw()});
   L(query(C(db,'parties'),where('members','array-contains',me)),s=>{PT={};s.forEach(d=>PT[d.id]=d.data());checkIncomingCalls();draw()});
-  L(query(C(db,'servers','apple','messages'),orderBy('at'),limitToLast(200)),s=>{G=s.docs.map(d=>({id:d.id,...d.data()}));if(cur?.kind=='g')markRead();draw()});
+  L(query(C(db,'servers','apple','messages'),orderBy('at'),limitToLast(200)),s=>{
+    G=s.docs.map(d=>({id:d.id,...d.data()}));
+    if(cur?.kind=='g'){markRead();checkAutoPlayVoice(G);}
+    draw();
+  });
 
   const id=me,w=o=>setDoc(doc(db,'presence',id),{online:o,last:serverTimestamp()}).catch(()=>{});w(true);
-  const i=setInterval(()=>document.visibilityState=='visible'&&w(true),30000),v=()=>w(document.visibilityState=='visible'),h=()=>{w(false);leaveCall()};
+  const i=setInterval(()=>document.visibilityState=='visible'&&w(true),30000),v=()=>w(document.visibilityState=='visible'),h=()=>{w(false);stopWT()};
   document.addEventListener('visibilitychange',v);addEventListener('pagehide',h);
   unsubs.push(()=>{clearInterval(i);document.removeEventListener('visibilitychange',v);removeEventListener('pagehide',h)});
 }
 
-const unread=()=>{
-  const r=ms(U[me]?.groupRead)||0;
-  let n=G.filter(m=>m.from!=me&&ms(m.at)>r).length;
-  Object.values(D).forEach(d=>n+=d.unread?.[me]||0);
-  Object.values(PT).forEach(p=>n+=p.unread?.[me]||0);
-  return n;
-};
+// ---- ホーム画面 ----
+const unread=()=>{const r=ms(U[me]?.groupRead)||0;let n=G.filter(m=>m.from!=me&&ms(m.at)>r).length;Object.values(D).forEach(d=>n+=d.unread?.[me]||0);Object.values(PT).forEach(p=>n+=p.unread?.[me]||0);return n};
 const row=(a,pic,t,s,b,extra='')=>`<div class="row" data-a="${a}">${pic}<div class="rt"><b>${esc(t)}</b><small>${s}</small></div>${extra}${b?`<i class="bd">${fmtN(b)}</i>`:''}</div>`;
 const prow=(u,a)=>row(a||'p:'+u,pic(u),U[u].name,`@${esc(U[u].handle)}`);
 
 function draw(force){
   if(!me||!U[me])return;
-  const m=U[me];
-  $('#hav').src=av(m);$('#hn').textContent=m.name;$('#hi').textContent='@'+m.handle;
-  const un=unread();$('#tb').hidden=!un;$('#tb').textContent=fmtN(un);
-  if(cur)renderRoom();
-
-  const q=$('#q').value.trim().toLowerCase().replace(/^@/,'');
-  let h='';
+  const m=U[me];$('#hav').src=av(m);$('#hn').textContent=m.name;$('#hi').textContent='@'+m.handle;
+  const un=unread();$('#tb').hidden=!un;$('#tb').textContent=fmtN(un);if(cur)renderRoom();
+  const q=$('#q').value.trim().toLowerCase().replace(/^@/,'');let h='';
   if(q){
     const r=Object.keys(U).filter(u=>u!=me&&(U[u].handle.startsWith(q)||U[u].name.toLowerCase().includes(q)));
     const pr=Object.entries(PT).filter(([,p])=>p.name.toLowerCase().includes(q)||(p.code||'').toLowerCase().includes(q));
@@ -341,26 +268,11 @@ function draw(force){
     if(pr.length)h+='<h3>参加中のパーティー</h3>'+pr.map(([id,p])=>row('party:'+id,`<div class="av pt-av">${esc(p.icon||'🎉')}</div>`,p.name,`メンバー ${p.members.length}人 ・ ${esc(p.lastText||'')}`,p.unread?.[me])).join('');
   }else if(tab=='chat'){
     const gr=Math.min(100,G.filter(x=>x.from!=me&&ms(x.at)>(ms(m.groupRead)||0)).length);
-    const globalRow=row('g','<div class="av ap">🍎</div>','りんごサーバー','#全体チャット',gr);
     const items=[];
-    Object.entries(PT).forEach(([id,p])=>{
-      const calling=isCallActiveInDoc(p);
-      items.push({
-        updated:ms(p.updated),
-        html:row('party:'+id,`<div class="av pt-av">${esc(p.icon||'🎉')}</div>`,p.name,`👥 ${p.members.length}人 ・ ${esc(p.lastText||'パーティー作成済')}`,p.unread?.[me],calling?'<span class="call-pill">📞 通話中</span>':'')
-      });
-    });
-    Object.entries(D).forEach(([id,d])=>{
-      const o=d.members.find(x=>x!=me);
-      if(!U[o]||B.has(o))return;
-      const calling=isCallActiveInDoc(d);
-      items.push({
-        updated:ms(d.updated),
-        html:row('d:'+o,pic(o),U[o].name,esc(d.lastText||''),d.unread?.[me],calling?'<span class="call-pill">📞 通話中</span>':'')
-      });
-    });
+    Object.entries(PT).forEach(([id,p])=>items.push({updated:ms(p.updated),html:row('party:'+id,`<div class="av pt-av">${esc(p.icon||'🎉')}</div>`,p.name,`👥 ${p.members.length}人 ・ ${esc(p.lastText||'パーティー作成済')}`,p.unread?.[me],isCallActive(p)?'<span class="call-pill">📻 通話中</span>':'')}));
+    Object.entries(D).forEach(([id,d])=>{const o=d.members.find(x=>x!=me);if(U[o]&&!B.has(o))items.push({updated:ms(d.updated),html:row('d:'+o,pic(o),U[o].name,esc(d.lastText||''),d.unread?.[me],isCallActive(d)?'<span class="call-pill">📻 通話中</span>':'')})});
     items.sort((a,b)=>b.updated-a.updated);
-    h=globalRow+items.map(x=>x.html).join('');
+    h=row('g','<div class="av ap">🍎</div>','りんごサーバー','#全体チャット',gr)+items.map(x=>x.html).join('');
   }else if(tab=='friends'){
     const f=[...F].filter(u=>U[u]),all=Object.keys(U).filter(u=>u!=me),ptList=Object.entries(PT);
     h=`<h3>マイパーティー (${ptList.length})</h3>${ptList.map(([id,p])=>row('party:'+id,`<div class="av pt-av">${esc(p.icon||'🎉')}</div>`,p.name,`メンバー ${p.members.length}人 ・ コード: ${esc(p.code||'')}`)).join('')||'<p class="set"><small>上の「＋ パーティー作成」から作れます</small></p>'}`
@@ -372,9 +284,12 @@ function draw(force){
       <div class="pf"><label><img class="av xl" src="${av(m)}"><input type="file" id="pf" accept="image/*" hidden></label><small>タップでアイコン変更</small></div>
       <small>ニックネーム</small><input id="sn" value="${esc(m.name)}">
       <small>ユーザーID</small><input id="sh" value="${esc(m.handle)}" autocapitalize="off">
-      <button class="pri" data-a="save">保存</button>
+      <small>パスワード（変更・新規設定）</small>
+      <div class="pw-wrap"><input id="sp" type="password" value="${esc(m.pass||'')}" placeholder="4文字以上"><button type="button" class="pw-eye" data-eye="sp">👁️</button></div>
+      <button class="pri" data-a="save">プロフィール・パスワードを保存</button>
       <h3>ブロック中</h3>${[...B].map(u=>row('ubl:'+u,`<img class="av" src="${av(U[u])}">`,U[u]?.name||u,'タップで解除')).join('')||'<small>なし</small>'}
       <button class="out" data-a="out">ログアウト</button>
+      <button class="delbtn" data-a="delacc">🗑 アカウントを削除</button>
     </div>`;
   }
   $('#main').innerHTML=h;
@@ -382,238 +297,157 @@ function draw(force){
 $('#q').oninput=()=>draw(1);
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));draw(1)};
 
-function genPartyCode(){
-  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let s='';for(let i=0;i<6;i++)s+=chars[Math.floor(Math.random()*chars.length)];
-  return s;
-}
-
+// ---- パーティー作成・参加・管理 ----
+const genPartyCode=()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s};
 $('#btn-new-party').onclick=()=>{
-  let selIcon='🎉';
-  const candidates=[...new Set([...F,...Object.keys(U)])].filter(u=>u!=me&&U[u]);
-  modal(`<div class="sheet">
-    <b>🎉 新しいパーティーを作成</b>
-    <div class="icons" id="p-icons">${PARTY_ICONS.map((ic,i)=>`<button type="button" class="${i==0?'sel':''}" data-ic="${ic}">${ic}</button>`).join('')}</div>
-    <input id="pn-name" maxlength="24" placeholder="パーティー名（例: いつものメンツ）">
-    <input id="pn-code" maxlength="12" value="${genPartyCode()}" placeholder="招待コード（半角英数字）" autocapitalize="off">
-    <small style="justify-self:start">招待するメンバーを選択（あとから追加もOK）</small>
-    <div class="mlist">${candidates.length?candidates.map(u=>`<label class="mchk"><input type="checkbox" value="${u}"><img class="av s" src="${av(U[u])}"><span>${esc(U[u].name)} <small>@${esc(U[u].handle)}</small></span></label>`).join(''):'<small style="padding:8px">まだ他のユーザーがいません</small>'}</div>
-    <button class="pri" id="pn-create">パーティーを作成</button>
-    <button data-a="x">閉じる</button>
-  </div>`);
-  $('#p-icons').onclick=e=>{
-    const b=e.target.closest('[data-ic]');if(!b)return;
-    selIcon=b.dataset.ic;
-    document.querySelectorAll('#p-icons button').forEach(x=>x.classList.toggle('sel',x==b));
-  };
+  let selIcon='🎉';const candidates=[...new Set([...F,...Object.keys(U)])].filter(u=>u!=me&&U[u]);
+  modal(`<div class="sheet"><b>🎉 新しいパーティーを作成</b><div class="icons" id="p-icons">${PARTY_ICONS.map((ic,i)=>`<button type="button" class="${i==0?'sel':''}" data-ic="${ic}">${ic}</button>`).join('')}</div><input id="pn-name" maxlength="24" placeholder="パーティー名"><input id="pn-code" maxlength="12" value="${genPartyCode()}" placeholder="招待コード" autocapitalize="off"><small style="justify-self:start">招待するメンバーを選択</small><div class="mlist">${candidates.length?candidates.map(u=>`<label class="mchk"><input type="checkbox" value="${u}"><img class="av s" src="${av(U[u])}"><span>${esc(U[u].name)}</span></label>`).join(''):'<small style="padding:8px">まだ他のユーザーがいません</small>'}</div><button class="pri" id="pn-create">パーティーを作成</button><button data-a="x">閉じる</button></div>`);
+  $('#p-icons').onclick=e=>{const b=e.target.closest('[data-ic]');if(!b)return;selIcon=b.dataset.ic;document.querySelectorAll('#p-icons button').forEach(x=>x.classList.toggle('sel',x==b))};
   $('#pn-create').onclick=async()=>{
-    const name=$('#pn-name').value.trim();
-    const code=$('#pn-code').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'');
-    if(!name)return alert('パーティー名を入力してください');
-    if(code.length<3)return alert('招待コードは3文字以上の英数字にしてください');
+    const name=$('#pn-name').value.trim(),code=$('#pn-code').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'');
+    if(!name)return alert('パーティー名を入力してください');if(code.length<3)return alert('招待コードは3文字以上にしてください');
     const picked=[...document.querySelectorAll('#modal input[type=checkbox]:checked')].map(c=>c.value);
-    const members=[...new Set([me,...picked])];
     const pid='party_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);
-    await setDoc(doc(db,'parties',pid),{
-      name,icon:selIcon,owner:me,members,code,
-      lastText:`${U[me].name}がパーティーを作成しました`,
-      updated:serverTimestamp(),unread:{}
-    });
-    $('#modal').hidden=true;
-    openRoom({kind:'p',id:pid});
+    await setDoc(doc(db,'parties',pid),{name,icon:selIcon,owner:me,members:[...new Set([me,...picked])],code,lastText:`${U[me].name}がパーティーを作成しました`,updated:serverTimestamp(),unread:{}});
+    $('#modal').hidden=true;openRoom({kind:'p',id:pid});
   };
 };
-
 $('#btn-join-party').onclick=()=>{
-  modal(`<div class="sheet">
-    <b>🔑 招待コードでパーティーに参加</b>
-    <small>友達から教えてもらった招待コードを入力</small>
-    <input id="pj-code" maxlength="12" placeholder="例: AB12CD" autocapitalize="characters">
-    <button class="pri" id="pj-go">参加する</button>
-    <button data-a="x">閉じる</button>
-  </div>`);
+  modal(`<div class="sheet"><b>🔑 招待コードでパーティーに参加</b><input id="pj-code" maxlength="12" placeholder="招待コード (例: AB12CD)" autocapitalize="characters"><button class="pri" id="pj-go">参加する</button><button data-a="x">閉じる</button></div>`);
   $('#pj-go').onclick=async()=>{
-    const code=$('#pj-code').value.trim().toUpperCase();
-    if(!code)return alert('招待コードを入力してください');
-    const qs=await getDocs(query(collection(db,'parties'),where('code','==',code)));
-    if(qs.empty)return alert('その招待コードのパーティーが見つかりません');
-    const d=qs.docs[0];
-    await updateDoc(doc(db,'parties',d.id),{members:arrayUnion(me)});
-    $('#modal').hidden=true;
-    openRoom({kind:'p',id:d.id});
+    const code=$('#pj-code').value.trim().toUpperCase();if(!code)return alert('招待コードを入力してください');
+    const qs=await getDocs(query(collection(db,'parties'),where('code','==',code)));if(qs.empty)return alert('パーティーが見つかりません');
+    const d=qs.docs[0];await updateDoc(doc(db,'parties',d.id),{members:arrayUnion(me)});$('#modal').hidden=true;openRoom({kind:'p',id:d.id});
   };
 };
-
 function openPartyInfo(){
-  if(cur?.kind!='p')return;
-  const p=PT[cur.id];if(!p)return;
-  const isOwner=p.owner===me;
+  if(cur?.kind!='p')return;const p=PT[cur.id];if(!p)return;
   const addable=[...new Set([...F,...Object.keys(U)])].filter(u=>u!=me&&U[u]&&!p.members.includes(u));
-  modal(`<div class="sheet">
-    <div class="av xl pt-av" style="font-size:44px">${esc(p.icon||'🎉')}</div>
-    <b>${esc(p.name)}</b>
-    <small>メンバー ${p.members.length}人</small>
-    <div class="code-pill">
-      <div><small>招待コード</small><br><b>${esc(p.code||'----')}</b></div>
-      <button id="cp-code">コピー</button>
-    </div>
-    <small style="justify-self:start">参加メンバー</small>
-    <div class="mlist">${p.members.map(u=>`<div class="mchk" style="justify-content:space-between"><div style="display:flex;align-items:center;gap:8px"><img class="av s" src="${av(U[u])}"><span>${esc(U[u]?.name||u)} ${u===p.owner?'👑':''}</span></div><small>${on(u)?'🟢':'⚫'}</small></div>`).join('')}</div>
-    ${addable.length?`<small style="justify-self:start">メンバーを追加招待</small><div class="mlist" style="max-height:120px">${addable.map(u=>`<div class="mchk" style="justify-content:space-between"><span>${esc(U[u].name)}</span><button style="width:auto;padding:5px 10px;font-size:12px" class="pri" data-inv="${u}">＋ 招待</button></div>`).join('')}</div>`:''}
-    ${isOwner?'<button id="btn-ren-party">✏️ パーティー名を変更</button>':''}
-    <button class="out" style="margin-top:4px" id="btn-leave-party">🚪 パーティーを退出する</button>
-    <button data-a="x">閉じる</button>
-  </div>`);
+  modal(`<div class="sheet"><div class="av xl pt-av" style="font-size:44px">${esc(p.icon||'🎉')}</div><b>${esc(p.name)}</b><small>メンバー ${p.members.length}人</small><div class="code-pill"><div><small>招待コード</small><br><b>${esc(p.code||'----')}</b></div><button id="cp-code">コピー</button></div><div class="mlist">${p.members.map(u=>`<div class="mchk" style="justify-content:space-between"><div style="display:flex;align-items:center;gap:8px"><img class="av s" src="${av(U[u])}"><span>${esc(U[u]?.name||u)} ${u===p.owner?'👑':''}</span></div><small>${on(u)?'🟢':'⚫'}</small></div>`).join('')}</div>${addable.length?`<div class="mlist" style="max-height:110px">${addable.map(u=>`<div class="mchk" style="justify-content:space-between"><span>${esc(U[u].name)}</span><button style="width:auto;padding:5px 10px;font-size:12px" class="pri" data-inv="${u}">＋ 招待</button></div>`).join('')}</div>`:''}<button class="out" id="btn-leave-party">🚪 パーティーを退出する</button><button data-a="x">閉じる</button></div>`);
   $('#cp-code').onclick=()=>{navigator.clipboard?.writeText(p.code||'');$('#cp-code').textContent='コピー済!'};
-  document.querySelectorAll('[data-inv]').forEach(b=>b.onclick=async()=>{
-    const uid=b.dataset.inv;
-    await updateDoc(doc(db,'parties',cur.id),{members:arrayUnion(uid),lastText:`${U[uid]?.name}が参加しました`,updated:serverTimestamp()});
-    openPartyInfo();
-  });
-  if($('#btn-ren-party'))$('#btn-ren-party').onclick=async()=>{
-    const nn=prompt('新しいパーティー名',p.name);
-    if(nn?.trim()){await updateDoc(doc(db,'parties',cur.id),{name:nn.trim()});openPartyInfo();}
-  };
-  $('#btn-leave-party').onclick=async()=>{
-    if(!confirm('このパーティーから退出しますか？'))return;
-    const pid=cur.id;
-    await updateDoc(doc(db,'parties',pid),{members:arrayRemove(me)});
-    $('#modal').hidden=true;
-    $('#back').click();
-  };
+  document.querySelectorAll('[data-inv]').forEach(b=>b.onclick=async()=>{const uid=b.dataset.inv;await updateDoc(doc(db,'parties',cur.id),{members:arrayUnion(uid),lastText:`${U[uid]?.name}が参加しました`,updated:serverTimestamp()});openPartyInfo()});
+  $('#btn-leave-party').onclick=async()=>{if(!confirm('退出しますか？'))return;await updateDoc(doc(db,'parties',cur.id),{members:arrayRemove(me)});$('#modal').hidden=true;$('#back').click()};
 }
-$('#btn-party-info').onclick=openPartyInfo;
-$('#rh-info').onclick=()=>{if(cur?.kind=='p')openPartyInfo();else if(cur?.kind=='d')prof(cur.other)};
+$('#btn-party-info').onclick=openPartyInfo;$('#rh-info').onclick=()=>{if(cur?.kind=='p')openPartyInfo();else if(cur?.kind=='d')prof(cur.other)};
 
+// ---- プロフィール・ログアウト・アカウント削除 ----
 const modal=h=>{$('#modal').innerHTML=h;$('#modal').hidden=false};
-function prof(u){
-  const x=U[u];
-  if(x)modal(`<div class="sheet"><img class="av xl" src="${av(x)}"><b>${esc(x.name)}</b><small>@${esc(x.handle)}</small><small>${status(u)}</small><button class="pri" data-a="chat:${u}">💬 チャット</button><button class="pri" style="background:#00b4d8" data-a="callu:${u}">📞 音声通話</button><button data-a="${F.has(u)?'del':'add'}:${u}">${F.has(u)?'友達を削除':'友達に追加'}</button><button data-a="${B.has(u)?'ubl':'blk'}:${u}">${B.has(u)?'ブロック解除':'ブロック'}</button><button data-a="rep:${u}">通報</button><button data-a="x">閉じる</button></div>`);
-}
-async function openDM(u){
-  const id=dmId(u),r=doc(db,'directMessages',id);
-  if(!(await getDoc(r)).exists())await setDoc(r,{members:[me,u].sort(),unread:{},lastText:'',updated:serverTimestamp()});
-  openRoom({kind:'d',id,other:u});
-}
+function prof(u){const x=U[u];if(x)modal(`<div class="sheet"><img class="av xl" src="${av(x)}"><b>${esc(x.name)}</b><small>@${esc(x.handle)}</small><small>${status(u)}</small><button class="pri" data-a="chat:${u}">💬 チャット</button><button class="pri" style="background:#00b4d8" data-a="callu:${u}">📻 トランシーバー通話</button><button data-a="${F.has(u)?'del':'add'}:${u}">${F.has(u)?'友達を削除':'友達に追加'}</button><button data-a="${B.has(u)?'ubl':'blk'}:${u}">${B.has(u)?'ブロック解除':'ブロック'}</button><button data-a="x">閉じる</button></div>`)}
+async function openDM(u){const id=dmId(u),r=doc(db,'directMessages',id);if(!(await getDoc(r)).exists())await setDoc(r,{members:[me,u].sort(),unread:{},lastText:'',updated:serverTimestamp()});openRoom({kind:'d',id,other:u})}
+
 const A={
-  g:()=>openRoom({kind:'g'}),
-  d:openDM,
-  party:id=>openRoom({kind:'p',id}),
-  p:prof,
-  chat:openDM,
-  callu:async u=>{await openDM(u);startVoiceCall(dmId(u),'d',U[u]?.name||'音声通話');},
-  x:()=>{},
-  add:u=>setDoc(doc(db,'friendships',me+'_'+u),{owner:me,friend:u,at:serverTimestamp()}),
-  del:u=>deleteDoc(doc(db,'friendships',me+'_'+u)),
-  blk:u=>setDoc(doc(db,'blocks',me+'_'+u),{owner:me,target:u}),
-  ubl:u=>deleteDoc(doc(db,'blocks',me+'_'+u)),
-  rep:async u=>{const r=prompt('通報理由を入力');if(r){await addDoc(collection(db,'reports'),{from:me,target:u,reason:r,at:serverTimestamp()});alert('通報しました')}},
+  g:()=>openRoom({kind:'g'}),d:openDM,party:id=>openRoom({kind:'p',id}),p:prof,chat:openDM,
+  callu:async u=>{await openDM(u);startWT()},x:()=>{},
+  add:u=>setDoc(doc(db,'friendships',me+'_'+u),{owner:me,friend:u,at:serverTimestamp()}),del:u=>deleteDoc(doc(db,'friendships',me+'_'+u)),
+  blk:u=>setDoc(doc(db,'blocks',me+'_'+u),{owner:me,target:u}),ubl:u=>deleteDoc(doc(db,'blocks',me+'_'+u)),
   out:async()=>{
-    if(!confirm('ログアウトしますか？（あとからユーザーIDでいつでも戻れます）'))return;
-    await leaveCall();
-    await setDoc(doc(db,'presence',me),{online:false,last:serverTimestamp()}).catch(()=>{});
-    localStorage.setItem(LS_LOGOUT,'1');
-    localStorage.removeItem(LS_SESSION);
-    signOut(auth);
+    if(!confirm('ログアウトしますか？（ユーザーIDとパスワードで再ログインできます）'))return;
+    await stopWT();await setDoc(doc(db,'presence',me),{online:false,last:serverTimestamp()}).catch(()=>{});
+    localStorage.setItem(LS_LOGOUT,'1');localStorage.removeItem(LS_SESSION);signOut(auth);
+  },
+  delacc:async()=>{
+    if(!confirm('⚠️ 本当にアカウントを削除しますか？\nユーザーID・プロフィール・友達情報が完全に削除され、元に戻せません。'))return;
+    const myData=U[me];
+    if(myData?.pass){
+      const pw=prompt('確認のためパスワードを入力してください');
+      if(pw===null)return;
+      if(pw!==myData.pass)return alert('パスワードが一致しません');
+    }
+    try{
+      await stopWT();
+      const uid=me,handle=myData?.handle;
+      if(handle)await deleteDoc(doc(db,'userIds',handle)).catch(()=>{});
+      const f1=await getDocs(query(collection(db,'friendships'),where('owner','==',uid))).catch(()=>null);
+      if(f1)for(const d of f1.docs)await deleteDoc(d.ref).catch(()=>{});
+      const f2=await getDocs(query(collection(db,'friendships'),where('friend','==',uid))).catch(()=>null);
+      if(f2)for(const d of f2.docs)await deleteDoc(d.ref).catch(()=>{});
+      const b1=await getDocs(query(collection(db,'blocks'),where('owner','==',uid))).catch(()=>null);
+      if(b1)for(const d of b1.docs)await deleteDoc(d.ref).catch(()=>{});
+      for(const pid of Object.keys(PT))await updateDoc(doc(db,'parties',pid),{members:arrayRemove(uid)}).catch(()=>{});
+      await deleteDoc(doc(db,'presence',uid)).catch(()=>{});
+      await deleteDoc(doc(db,'users',uid));
+      localStorage.removeItem(LS_SESSION);localStorage.removeItem(LS_LOGOUT);
+      localStorage.removeItem(LS_LAST_HANDLE);localStorage.removeItem(LS_LAST_NAME);
+      alert('アカウントを削除しました');
+      signOut(auth);
+    }catch(x){alert('削除エラー: '+x.message)}
   },
   save:async()=>{
-    const n=$('#sn').value.trim(),h=$('#sh').value.trim().toLowerCase();
-    if(!n||!/^[a-z0-9_]{3,20}$/.test(h))return alert('入力が不正です');
+    const n=$('#sn').value.trim(),h=$('#sh').value.trim().toLowerCase(),pw=$('#sp').value.trim();
+    if(!n||!/^[a-z0-9_]{3,20}$/.test(h))return alert('ニックネームまたはIDが不正です');
+    if(pw&&pw.length<4)return alert('パスワードは4文字以上にしてください');
     if(h!=U[me].handle)await claim(me,h,U[me].handle);
-    await updateDoc(doc(db,'users',me),{name:n,handle:h});
-    localStorage.setItem(LS_LAST_HANDLE,h);
-    localStorage.setItem(LS_LAST_NAME,n);
-    alert('保存しました');
+    await updateDoc(doc(db,'users',me),{name:n,handle:h,pass:pw});
+    localStorage.setItem(LS_LAST_HANDLE,h);localStorage.setItem(LS_LAST_NAME,n);alert('保存しました');
   },
   rx:async i=>{const has=sm.reactions?.['r'+i]?.includes(me);await updateDoc(mr(sm.id),{['reactions.r'+i]:has?arrayRemove(me):arrayUnion(me)})},
   ed:async()=>{const t=prompt('編集',sm.text);if(t?.trim())await updateDoc(mr(sm.id),{text:t.trim(),edited:true})},
   dl:async()=>{if(confirm('削除しますか?'))await deleteDoc(mr(sm.id))}
 };
 const mr=id=>doc(db,...rp(),id);
-document.addEventListener('click',async e=>{const el=e.target.closest('[data-a]');if(!el)return;const[a,u]=el.dataset.a.split(':');
- if(a!='p')$('#modal').hidden=true;try{await A[a]?.(u)}catch(x){alert(x.message)}});
+document.addEventListener('click',async e=>{
+  const vp=e.target.closest('[data-voice]');if(vp){e.stopPropagation();playVoiceUrl(vp.dataset.voice);return;}
+  const el=e.target.closest('[data-a]');if(!el)return;const[a,u]=el.dataset.a.split(':');
+  if(a!='p')$('#modal').hidden=true;try{await A[a]?.(u)}catch(x){alert(x.message)}
+});
 $('#modal').addEventListener('click',e=>{if(e.target.id=='modal')e.target.hidden=true});
-$('#main').addEventListener('change',async e=>{if(e.target.id!='pf')return;const f=e.target.files[0];if(!f||!f.type.startsWith('image/'))return;
- try{const r=ref(st,`avatars/${me}/${Date.now()}`);await uploadBytes(r,f,{contentType:f.type});await updateDoc(doc(db,'users',me),{photo:await getDownloadURL(r)});draw(1)}catch(x){alert(x.message)}});
+$('#main').addEventListener('change',async e=>{if(e.target.id!='pf')return;const f=e.target.files[0];if(!f||!f.type.startsWith('image/'))return;try{const r=ref(st,`avatars/${me}/${Date.now()}`);await uploadBytes(r,f,{contentType:f.type});await updateDoc(doc(db,'users',me),{photo:await getDownloadURL(r)});draw(1)}catch(x){alert(x.message)}});
 
+// ---- ルーム表示＆送信 ----
 function openRoom(r){
   cur=r;RM=[];TY={};st0=1;ru.forEach(f=>f());ru=[];$('#room').classList.add('open');
   $('#btn-party-info').hidden=r.kind!='p';
-  $('#btn-call').hidden=false;
+  if(wtState.active&&wtState.roomId!==rk())stopWT();
+  $('#wt-deck').hidden=!(wtState.active&&wtState.roomId===rk());
   if(r.kind=='d'||r.kind=='p'){
     ru.push(onSnapshot(query(collection(db,...rp()),orderBy('at'),limitToLast(200)),s=>{
-      RM=s.docs.map(d=>({id:d.id,...d.data()}));markRead();renderRoom();
+      RM=s.docs.map(d=>({id:d.id,...d.data()}));markRead();checkAutoPlayVoice(RM);renderRoom();
     },console.error));
   }
-  ru.push(onSnapshot(query(collection(db,'typingStatus'),where('room','==',rk())),s=>{
-    TY={};s.forEach(d=>{const x=d.data();if(x.uid!=me)TY[x.uid]=x.at});typing();
-  }));
+  ru.push(onSnapshot(query(collection(db,'typingStatus'),where('room','==',rk())),s=>{TY={};s.forEach(d=>{const x=d.data();if(x.uid!=me)TY[x.uid]=x.at});typing()}));
   markRead();renderRoom();
 }
-
 function markRead(){
-  if(!cur)return;
-  if(cur.kind=='g')return void updateDoc(doc(db,'users',me),{groupRead:serverTimestamp()}).catch(()=>{});
+  if(!cur)return;if(cur.kind=='g')return void updateDoc(doc(db,'users',me),{groupRead:serverTimestamp()}).catch(()=>{});
   RM.filter(m=>m.from!=me&&!m.readBy?.includes(me)).forEach(m=>updateDoc(mr(m.id),{readBy:arrayUnion(me)}).catch(()=>{}));
   if(cur.kind=='d'&&D[cur.id]?.unread?.[me])updateDoc(doc(db,'directMessages',cur.id),{['unread.'+me]:0}).catch(()=>{});
   if(cur.kind=='p'&&PT[cur.id]?.unread?.[me])updateDoc(doc(db,'parties',cur.id),{['unread.'+me]:0}).catch(()=>{});
 }
-
 function renderRoom(){
-  if(!cur)return;
-  const g=cur.kind=='g',isP=cur.kind=='p',o=U[cur.other],pt=isP?PT[cur.id]:null;
-  const box=$('#msgs'),bot=box.scrollHeight-box.scrollTop-box.clientHeight<80,L=ML();
+  if(!cur)return;const g=cur.kind=='g',isP=cur.kind=='p',o=U[cur.other],pt=isP?PT[cur.id]:null,box=$('#msgs'),bot=box.scrollHeight-box.scrollTop-box.clientHeight<80,L=ML();
+  if(g){$('#rt').textContent='りんごサーバー #全体チャット';$('#rs').textContent=`参加者 ${Object.keys(U).length}人`}
+  else if(isP){$('#rt').textContent=`${pt?.icon||'🎉'} ${pt?.name||'パーティー'}`;$('#rs').textContent=`メンバー ${pt?.members?.length||0}人（タップで管理）`}
+  else{$('#rt').textContent=o?.name||'';$('#rs').textContent=status(cur.other)}
 
-  if(g){
-    $('#rt').textContent='りんごサーバー #全体チャット';
-    $('#rs').textContent=`参加者 ${Object.keys(U).length}人`;
-  }else if(isP){
-    $('#rt').textContent=`${pt?.icon||'🎉'} ${pt?.name||'パーティー'}`;
-    $('#rs').textContent=`メンバー ${pt?.members?.length||0}人（タップで招待・管理）`;
-  }else{
-    $('#rt').textContent=o?.name||'';
-    $('#rs').textContent=status(cur.other);
-  }
-
-  const roomCallActive=(isP&&isCallActiveInDoc(pt))||(cur.kind=='d'&&isCallActiveInDoc(D[cur.id]));
-  const inThisCall=callState.active&&callState.roomId===rk();
-  $('#btn-call').classList.toggle('live',inThisCall||roomCallActive);
-  $('#btn-call').textContent=inThisCall?'📞 通話中':(roomCallActive?'📞 通話に参加':'📞 通話');
+  const roomCall=(isP&&isCallActive(pt))||(cur.kind=='d'&&isCallActive(D[cur.id]));
+  const inCall=wtState.active&&wtState.roomId===rk();
+  $('#btn-call').classList.toggle('live',inCall||roomCall);
+  $('#btn-call').textContent=inCall?'📻 通話中':(roomCall?'📻 通話参加':'📻 通話');
+  $('#wt-deck').hidden=!inCall;
 
   box.innerHTML=(L.length?'':'<div class="ds">最初のメッセージを送ろう 🍎</div>')+L.map((m,i)=>{
     const p=L[i-1],sep=!p||dk(p.at)!=dk(m.at),sd=!sep&&p.from==m.from,mine=m.from==me,u=U[m.from];
     const rx=E.map((e,idx)=>{const n=m.reactions?.['r'+idx]?.length;return n?`<span class="rx">${e} ${n}</span>`:''}).join('');
-    const readCount=isP?(m.readBy?.filter(x=>x!=me).length||0):0;
-    const readTag=mine&&!g?(isP?(readCount>0?`既読 ${readCount}<br>`:''):(m.readBy?.includes(cur.other)?'既読<br>':'')):'';
-    return`${sep?`<div class="ds">${dk(m.at)}</div>`:''}<div class="m ${mine?'me':''}${sd?' gp':''}" data-m="${m.id}">${mine?'':`<img class="av s" src="${av(u)}"${sd?' style="visibility:hidden"':''}>`}<div>${!mine&&(g||isP)&&!sd?`<small>${esc(u?.name)}</small>`:''}<div class="bub">${m.img?`<img class="pic" src="${esc(m.img)}">`:''}${esc(m.text||'')}${m.edited?' <small>(編集済)</small>':''}</div>${rx?`<div class="rxs">${rx}</div>`:''}</div><small class="tm">${readTag}${fmt(m.at).slice(11)}</small></div>`;
+    const body=m.voice?`<div class="vmsg"><button type="button" class="vplay" data-voice="${esc(m.voice)}">▶</button><div class="vwave">🎙️ 音声ボイス<small>タップで再生</small></div></div>`:`${m.img?`<img class="pic" src="${esc(m.img)}">`:''}${esc(m.text||'')}${m.edited?' <small>(編集済)</small>':''}`;
+    return`${sep?`<div class="ds">${dk(m.at)}</div>`:''}<div class="m ${mine?'me':''}${sd?' gp':''}" data-m="${m.id}">${mine?'':`<img class="av s" src="${av(u)}"${sd?' style="visibility:hidden"':''}>`}<div>${!mine&&(g||isP)&&!sd?`<small>${esc(u?.name)}</small>`:''}<div class="bub">${body}</div>${rx?`<div class="rxs">${rx}</div>`:''}</div><small class="tm">${mine&&!g&&m.readBy?.includes(cur.other)?'既読<br>':''}${fmt(m.at).slice(11)}</small></div>`;
   }).join('');
-  if(bot||st0)box.scrollTop=box.scrollHeight;
-  if(L.length)st0=0;
+  if(bot||st0)box.scrollTop=box.scrollHeight;if(L.length)st0=0;
 }
-
 $('#msgs').addEventListener('load',()=>{$('#msgs').scrollTop=$('#msgs').scrollHeight},true);
 $('#msgs').onclick=e=>{
-  if(e.target.classList.contains('pic'))return void window.open(e.target.src);
-  const el=e.target.closest('[data-m]');if(!el)return;
-  sm=ML().find(m=>m.id==el.dataset.m);if(!sm)return;
-  const mine=sm.from==me;
+  if(e.target.closest('[data-voice]'))return;if(e.target.classList.contains('pic'))return void window.open(e.target.src);
+  const el=e.target.closest('[data-m]');if(!el)return;sm=ML().find(m=>m.id==el.dataset.m);if(!sm)return;const mine=sm.from==me;
   modal(`<div class="sheet"><div class="em">${E.map((x,i)=>`<button data-a="rx:${i}">${x}</button>`).join('')}</div>${mine&&sm.text?'<button data-a="ed">✏️ 編集</button>':''}${mine?'<button data-a="dl">🗑 削除</button>':''}<button data-a="x">閉じる</button></div>`);
 };
-$('#back').onclick=()=>{if(cur)deleteDoc(doc(db,'typingStatus',rk()+'_'+me)).catch(()=>{});cur=null;ru.forEach(f=>f());ru=[];$('#room').classList.remove('open')};
+$('#back').onclick=()=>{if(cur)deleteDoc(doc(db,'typingStatus',rk()+'_'+me)).catch(()=>{});stopWT();cur=null;ru.forEach(f=>f());ru=[];$('#room').classList.remove('open')};
 
 async function send(o){
   if(cur.kind=='d'&&B.has(cur.other))return alert('ブロック中のユーザーには送信できません');
   try{
     await addDoc(collection(db,...rp()),{from:me,at:serverTimestamp(),readBy:[me],reactions:{},...o});
-    const preview=o.text||'📷 画像';
-    if(cur.kind=='d'){
-      updateDoc(doc(db,'directMessages',cur.id),{lastText:preview,updated:serverTimestamp(),['unread.'+cur.other]:increment(1)}).catch(()=>{});
-    }else if(cur.kind=='p'){
-      const p=PT[cur.id];
-      const upd={lastText:`${U[me]?.name}: ${preview}`,updated:serverTimestamp()};
-      (p?.members||[]).forEach(uid=>{if(uid!=me)upd['unread.'+uid]=increment(1)});
-      updateDoc(doc(db,'parties',cur.id),upd).catch(()=>{});
-    }
+    const prev=o.voice?'🎙️ 音声ボイス':(o.text||'📷 画像');
+    if(cur.kind=='d')updateDoc(doc(db,'directMessages',cur.id),{lastText:prev,updated:serverTimestamp(),['unread.'+cur.other]:increment(1)}).catch(()=>{});
+    else if(cur.kind=='p'){const p=PT[cur.id],upd={lastText:`${U[me]?.name}: ${prev}`,updated:serverTimestamp()};(p?.members||[]).forEach(uid=>{if(uid!=me)upd['unread.'+uid]=increment(1)});updateDoc(doc(db,'parties',cur.id),upd).catch(()=>{})}
   }catch(x){alert('送信失敗: '+x.message)}
 }
 const go=()=>{const t=$('#inp').value.trim();if(!t)return;$('#inp').value='';send({text:t});deleteDoc(doc(db,'typingStatus',rk()+'_'+me)).catch(()=>{})};
@@ -621,318 +455,96 @@ $('#send').onclick=go;$('#inp').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing)
 $('#inp').oninput=()=>{if(Date.now()-lt>2500){lt=Date.now();setDoc(doc(db,'typingStatus',rk()+'_'+me),{room:rk(),uid:me,at:Date.now()}).catch(()=>{})}};
 const typing=()=>{const n=Object.entries(TY).filter(([,a])=>Date.now()-a<5000).map(([u])=>U[u]?.name);$('#ty').textContent=n.length?n.join('、')+' が入力中...':''};setInterval(typing,2000);
 $('#img').onclick=()=>$('#file').click();
-$('#file').onchange=async e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;
-  if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type))return alert('JPEG/PNG/WebP/GIFのみ送信できます');
-  try{const r=ref(st,`chat/${rk()}/${Date.now()}_${me}`);await uploadBytes(r,f,{contentType:f.type});send({img:await getDownloadURL(r)})}catch(x){alert('アップロード失敗: '+x.message)}
-};
+$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type))return alert('JPEG/PNG/WebP/GIFのみ送信できます');try{const r=ref(st,`chat/${rk()}/${Date.now()}_${me}`);await uploadBytes(r,f,{contentType:f.type});send({img:await getDownloadURL(r)})}catch(x){alert('アップロード失敗: '+x.message)}};
 
-const ICE_CFG={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun2.l.google.com:19302'}]};
-const callState={active:false,roomId:null,roomKind:null,title:'',localStream:null,muted:false,pcs:{},sigUnsubs:[],peersUnsub:null,hbTimer:null,secTimer:null,sec:0};
-let dismissedRings=new Set(),ringInterval=null,incomingCall=null;
+// ---- iPad file:// 対応トランシーバー通話 ----
+const wtState={active:false,roomId:null,roomKind:null,hb:null,joinedAt:0,rec:null,chunks:[]};
+const playedIds=new Set();let dismissedRings=new Set(),ringTimer=null,incoming=null;
+const isCallActive=d=>!!d?.callActive&&(Date.now()-(d.callAt?.toMillis?.()??d.callHb??0))<40000;
 
-function isCallActiveInDoc(docData){
-  if(!docData?.callActive)return false;
-  const ts=docData.callAt?.toMillis?.()??docData.callHb??0;
-  return ts>0&&(Date.now()-ts)<45000;
-}
+function beep(f1,f2){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const c=new AC();[f1,f2].forEach((f,i)=>{if(!f)return;const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);const t=c.currentTime+i*.14;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.start(t);o.stop(t+.14)})}catch(e){}}
+function playVoiceUrl(url){const p=$('#wt-player');beep(660,880);p.src=url;p.play().catch(()=>{});p.onended=()=>beep(520,0)}
 
-function playRingTone(){
-  try{
-    const AC=window.AudioContext||window.webkitAudioContext;
-    if(!AC)return;
-    const ctx=new AC();
-    [523.25,659.25].forEach((freq,i)=>{
-      const o=ctx.createOscillator(),g=ctx.createGain();
-      o.type='sine';o.frequency.value=freq;
-      o.connect(g);g.connect(ctx.destination);
-      const t=ctx.currentTime+i*0.16;
-      g.gain.setValueAtTime(0.08,t);
-      g.gain.exponentialRampToValueAtTime(0.001,t+0.15);
-      o.start(t);o.stop(t+0.16);
-    });
-  }catch(e){}
-}
-
-function stopRingBanner(){
-  $('#ringbar').hidden=true;
-  incomingCall=null;
-  if(ringInterval){clearInterval(ringInterval);ringInterval=null;}
+function checkAutoPlayVoice(list){
+  if(!wtState.active||!cur||wtState.roomId!==rk())return;
+  list.forEach(m=>{
+    if(m.voice&&m.from!==me&&!playedIds.has(m.id)&&ms(m.at)>=wtState.joinedAt-2000){
+      playedIds.add(m.id);playVoiceUrl(m.voice);
+    }
+  });
 }
 
 function checkIncomingCalls(){
-  if(callState.active){stopRingBanner();return;}
+  if(wtState.active){$('#ringbar').hidden=true;return;}
   let found=null;
-  for(const[id,d]of Object.entries(D)){
-    if(isCallActiveInDoc(d)&&d.callBy&&d.callBy!==me&&!B.has(d.callBy)){
-      const key=id+'_'+(d.callHb||0);
-      if(!dismissedRings.has(key)){
-        found={key,roomId:id,kind:'d',other:d.callBy,title:`${U[d.callBy]?.name||'相手'} から着信中`,sub:'1対1 音声通話'};
-        break;
-      }
-    }
-  }
-  if(!found){
-    for(const[id,p]of Object.entries(PT)){
-      if(isCallActiveInDoc(p)&&p.callBy&&p.callBy!==me){
-        const key=id+'_'+(p.callHb||0);
-        if(!dismissedRings.has(key)){
-          found={key,roomId:id,kind:'p',title:`${p.icon||'🎉'} ${p.name} で通話中`,sub:`${U[p.callBy]?.name||'メンバー'} が通話を開始しました`};
-          break;
-        }
-      }
-    }
-  }
+  for(const[id,d]of Object.entries(D))if(isCallActive(d)&&d.callBy&&d.callBy!==me&&!B.has(d.callBy)){const k=id+'_'+(d.callHb||0);if(!dismissedRings.has(k)){found={k,id,kind:'d',other:d.callBy,t:`${U[d.callBy]?.name||'相手'} から着信中`};break;}}
+  if(!found)for(const[id,p]of Object.entries(PT))if(isCallActive(p)&&p.callBy&&p.callBy!==me){const k=id+'_'+(p.callHb||0);if(!dismissedRings.has(k)){found={k,id,kind:'p',t:`${p.icon||'🎉'} ${p.name} で通話中`};break;}}
   if(found){
-    const isNew=!incomingCall||incomingCall.key!==found.key;
-    incomingCall=found;
-    $('#rb-title').textContent='📞 '+found.title;
-    $('#rb-sub').textContent=found.sub;
-    $('#ringbar').hidden=false;
-    if(isNew){
-      playRingTone();
-      if(ringInterval)clearInterval(ringInterval);
-      ringInterval=setInterval(()=>{if(!$('#ringbar').hidden)playRingTone()},3200);
-    }
-  }else{
-    stopRingBanner();
-  }
+    const isNew=!incoming||incoming.k!==found.k;incoming=found;$('#rb-title').textContent='📻 '+found.t;$('#ringbar').hidden=false;
+    if(isNew){beep(523,659);if(ringTimer)clearInterval(ringTimer);ringTimer=setInterval(()=>{if(!$('#ringbar').hidden)beep(523,659)},3200)}
+  }else{$('#ringbar').hidden=true;incoming=null;if(ringTimer){clearInterval(ringTimer);ringTimer=null;}}
 }
+$('#rb-rej').onclick=()=>{if(incoming)dismissedRings.add(incoming.k);$('#ringbar').hidden=true};
+$('#rb-ans').onclick=()=>{if(!incoming)return;const t=incoming;$('#ringbar').hidden=true;if(t.kind==='d')openRoom({kind:'d',id:t.id,other:t.other});else openRoom({kind:'p',id:t.id});startWT()};
 
-$('#rb-rej').onclick=()=>{
-  if(incomingCall)dismissedRings.add(incomingCall.key);
-  stopRingBanner();
-};
-
-$('#rb-ans').onclick=async()=>{
-  if(!incomingCall)return;
-  const target=incomingCall;
-  stopRingBanner();
-  if(target.kind==='d')openRoom({kind:'d',id:target.roomId,other:target.other});
-  else if(target.kind==='p')openRoom({kind:'p',id:target.roomId});
-  await startVoiceCall(target.roomId,target.kind,target.title.replace(' から着信中','').replace(' で通話中',''));
-};
-
-$('#btn-call').onclick=()=>{
+async function setCallFlag(rId,kind,active){
+  const p=active?{callActive:true,callBy:me,callAt:serverTimestamp(),callHb:Date.now()}:{callActive:false};
+  if(kind==='d')await updateDoc(doc(db,'directMessages',rId),p).catch(()=>{});
+  else if(kind==='p')await updateDoc(doc(db,'parties',rId),p).catch(()=>{});
+}
+function startWT(){
   if(!cur)return;
-  if(callState.active&&callState.roomId===rk())return leaveCall();
-  const title=cur.kind==='g'?'りんごサーバー通話':cur.kind==='p'?(PT[cur.id]?.name||'パーティー通話'):(U[cur.other]?.name||'音声通話');
-  startVoiceCall(rk(),cur.kind,title);
-};
-
-async function updateRoomCallFlag(roomId,kind,active){
-  const payload=active?{callActive:true,callBy:me,callAt:serverTimestamp(),callHb:Date.now()}:{callActive:false};
-  if(kind==='d')await updateDoc(doc(db,'directMessages',roomId),payload).catch(()=>{});
-  else if(kind==='p')await updateDoc(doc(db,'parties',roomId),payload).catch(()=>{});
-}
-
-async function startVoiceCall(roomId,roomKind,title){
-  if(callState.active)await leaveCall();
-  if(!navigator.mediaDevices?.getUserMedia){
-    return alert('このブラウザまたは環境ではマイク通話が利用できません。HTTPSのURLから開いてください。');
-  }
-  let stream;
-  try{
-    stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
-  }catch(err){
-    return alert('マイクの許可が必要です: '+(err.message||err.name));
-  }
-
-  stopRingBanner();
-  callState.active=true;
-  callState.roomId=roomId;
-  callState.roomKind=roomKind;
-  callState.title=title;
-  callState.localStream=stream;
-  callState.muted=false;
-  callState.sec=0;
-
-  $('#cb-mute').classList.remove('on');
-  $('#cb-mute').textContent='🎤 ミュート';
-  $('#cb-title').textContent=`📞 ${title}`;
-  $('#cb-sub').textContent='00:00 ・ 相手の参加を待っています...';
-  $('#callbar').hidden=false;
-
-  callState.secTimer=setInterval(()=>{
-    callState.sec++;
-    const mm=String(Math.floor(callState.sec/60)).padStart(2,'0');
-    const ss=String(callState.sec%60).padStart(2,'0');
-    const cnt=Object.keys(callState.pcs).length;
-    $('#cb-sub').textContent=cnt>0?`${mm}:${ss} ・ 通話接続中 (${cnt+1}人)`:`${mm}:${ss} ・ 相手の参加を待っています...`;
-  },1000);
-
-  const myPeerRef=doc(db,'calls',roomId,'peers',me);
-  await setDoc(myPeerRef,{uid:me,name:U[me]?.name||me,hb:Date.now(),at:serverTimestamp()});
-  await updateRoomCallFlag(roomId,roomKind,true);
-
-  callState.hbTimer=setInterval(()=>{
-    if(!callState.active)return;
-    setDoc(myPeerRef,{uid:me,name:U[me]?.name||me,hb:Date.now()},{merge:true}).catch(()=>{});
-    updateRoomCallFlag(roomId,roomKind,true);
-  },10000);
-
-  callState.peersUnsub=onSnapshot(collection(db,'calls',roomId,'peers'),snap=>{
-    const activePeers=new Set();
-    snap.forEach(d=>{
-      const data=d.data();
-      if(d.id===me)return;
-      if(data.hb&&(Date.now()-data.hb)>35000)return;
-      activePeers.add(d.id);
-      if(!callState.pcs[d.id]){
-        connectToPeer(roomId,d.id);
-      }
-    });
-    Object.keys(callState.pcs).forEach(pid=>{
-      if(!activePeers.has(pid))closePeer(pid);
-    });
-  },console.error);
-
+  // iPad Safariの自動再生制限をユーザー操作の瞬間に解除
+  const p=$('#wt-player');p.src='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';p.play().catch(()=>{});
+  wtState.active=true;wtState.roomId=rk();wtState.roomKind=cur.kind;wtState.joinedAt=Date.now();
+  setCallFlag(wtState.roomId,wtState.roomKind,true);
+  if(wtState.hb)clearInterval(wtState.hb);
+  wtState.hb=setInterval(()=>{if(wtState.active)setCallFlag(wtState.roomId,wtState.roomKind,true)},12000);
   renderRoom();
 }
-
-function attachRemoteAudio(peerId,stream){
-  let el=document.getElementById('aud_'+peerId);
-  if(!el){
-    el=document.createElement('audio');
-    el.id='aud_'+peerId;
-    el.autoplay=true;
-    el.playsInline=true;
-    $('#audios').appendChild(el);
-  }
-  el.srcObject=stream;
-  el.play().catch(()=>{});
-}
-
-function closePeer(peerId){
-  const entry=callState.pcs[peerId];
-  if(entry){
-    try{entry.pc.close()}catch(e){}
-    entry.unsubs.forEach(f=>{try{f()}catch(e){}});
-    delete callState.pcs[peerId];
-  }
-  const el=document.getElementById('aud_'+peerId);
-  if(el)el.remove();
-}
-
-async function connectToPeer(roomId,otherUid){
-  const isOfferer=me<otherUid;
-  const pairId=isOfferer?`${me}_${otherUid}`:`${otherUid}_${me}`;
-  const sigRef=doc(db,'calls',roomId,'signals',pairId);
-  const pc=new RTCPeerConnection(ICE_CFG);
-  const pUnsubs=[];
-  callState.pcs[otherUid]={pc,unsubs:pUnsubs};
-
-  callState.localStream.getTracks().forEach(track=>pc.addTrack(track,callState.localStream));
-  pc.ontrack=e=>{if(e.streams[0])attachRemoteAudio(otherUid,e.streams[0])};
-  pc.onconnectionstatechange=()=>{
-    if(pc.connectionState==='failed'||pc.connectionState==='closed')closePeer(otherUid);
-  };
-
-  if(isOfferer){
-    const sid=Date.now()+'_'+Math.random().toString(36).slice(2,6);
-    const offerCands=collection(sigRef,'offerCandidates');
-    const answerCands=collection(sigRef,'answerCandidates');
-    const pendingCands=[];
-
-    pc.onicecandidate=e=>{
-      if(e.candidate)addDoc(offerCands,{...e.candidate.toJSON(),sid}).catch(()=>{});
-    };
-
-    const offer=await pc.createOffer();
-    await pc.setLocalDescription(offer);
-    await setDoc(sigRef,{sid,offer:{type:offer.type,sdp:offer.sdp},answer:null});
-
-    pUnsubs.push(onSnapshot(sigRef,async snap=>{
-      const d=snap.data();
-      if(!d||d.sid!==sid)return;
-      if(d.answer&&!pc.currentRemoteDescription){
-        await pc.setRemoteDescription(new RTCSessionDescription(d.answer)).catch(()=>{});
-        while(pendingCands.length){
-          const c=pendingCands.shift();
-          pc.addIceCandidate(new RTCIceCandidate(c)).catch(()=>{});
-        }
-      }
-    }));
-
-    pUnsubs.push(onSnapshot(answerCands,snap=>{
-      snap.docChanges().forEach(ch=>{
-        if(ch.type==='added'){
-          const c=ch.doc.data();
-          if(c.sid!==sid)return;
-          if(pc.currentRemoteDescription)pc.addIceCandidate(new RTCIceCandidate(c)).catch(()=>{});
-          else pendingCands.push(c);
-        }
-      });
-    }));
-  }else{
-    const offerCands=collection(sigRef,'offerCandidates');
-    const answerCands=collection(sigRef,'answerCandidates');
-    let handledSid=null;
-    const pendingCands=[];
-
-    pc.onicecandidate=e=>{
-      if(e.candidate&&handledSid)addDoc(answerCands,{...e.candidate.toJSON(),sid:handledSid}).catch(()=>{});
-    };
-
-    pUnsubs.push(onSnapshot(sigRef,async snap=>{
-      const d=snap.data();
-      if(!d?.offer||!d.sid||d.sid===handledSid||d.answer)return;
-      handledSid=d.sid;
-      await pc.setRemoteDescription(new RTCSessionDescription(d.offer)).catch(()=>{});
-      const answer=await pc.createAnswer();
-      await pc.setLocalDescription(answer);
-      await updateDoc(sigRef,{answer:{type:answer.type,sdp:answer.sdp}}).catch(()=>{});
-      while(pendingCands.length){
-        const c=pendingCands.shift();
-        if(c.sid===handledSid)pc.addIceCandidate(new RTCIceCandidate(c)).catch(()=>{});
-      }
-    }));
-
-    pUnsubs.push(onSnapshot(offerCands,snap=>{
-      snap.docChanges().forEach(ch=>{
-        if(ch.type==='added'){
-          const c=ch.doc.data();
-          if(handledSid&&c.sid===handledSid&&pc.currentRemoteDescription){
-            pc.addIceCandidate(new RTCIceCandidate(c)).catch(()=>{});
-          }else{
-            pendingCands.push(c);
-          }
-        }
-      });
-    }));
-  }
-}
-
-$('#cb-mute').onclick=()=>{
-  if(!callState.active||!callState.localStream)return;
-  callState.muted=!callState.muted;
-  callState.localStream.getAudioTracks().forEach(t=>t.enabled=!callState.muted);
-  $('#cb-mute').classList.toggle('on',callState.muted);
-  $('#cb-mute').textContent=callState.muted?'🔇 ミュート中':'🎤 ミュート';
-};
-
-async function leaveCall(){
-  const wasActive=callState.active;
-  const rId=callState.roomId,rKind=callState.roomKind;
-  callState.active=false;
-  callState.roomId=null;
-  callState.roomKind=null;
-  if(callState.hbTimer){clearInterval(callState.hbTimer);callState.hbTimer=null;}
-  if(callState.secTimer){clearInterval(callState.secTimer);callState.secTimer=null;}
-  if(callState.peersUnsub){try{callState.peersUnsub()}catch(e){}callState.peersUnsub=null;}
-  Object.keys(callState.pcs).forEach(closePeer);
-  if(callState.localStream){
-    callState.localStream.getTracks().forEach(t=>t.stop());
-    callState.localStream=null;
-  }
-  $('#callbar').hidden=true;
-  if(wasActive&&rId&&me){
-    await deleteDoc(doc(db,'calls',rId,'peers',me)).catch(()=>{});
-    const rem=await getDocs(collection(db,'calls',rId,'peers')).catch(()=>null);
-    const anyAlive=rem&&rem.docs.some(d=>d.data().hb&&(Date.now()-d.data().hb)<35000);
-    if(!anyAlive)await updateRoomCallFlag(rId,rKind,false);
-  }
+async function stopWT(){
+  if(!wtState.active)return;
+  const rId=wtState.roomId,rKind=wtState.roomKind;
+  wtState.active=false;wtState.roomId=null;wtState.roomKind=null;
+  if(wtState.hb){clearInterval(wtState.hb);wtState.hb=null;}
+  if(wtState.rec){try{wtState.rec.stop()}catch(e){}wtState.rec=null;}
+  $('#wt-ptt').classList.remove('rec');$('#wt-ptt').textContent='🎙️ 録音して話す';
+  await setCallFlag(rId,rKind,false);
   if(cur)renderRoom();
 }
-$('#cb-end').onclick=leaveCall;
+$('#btn-call').onclick=()=>{if(!cur)return;if(wtState.active&&wtState.roomId===rk())stopWT();else startWT()};
+$('#wt-end').onclick=stopWT;
+
+async function uploadVoiceBlob(blob,ext){
+  if(!cur)return;
+  $('#wt-sub').textContent='送信中...';
+  try{
+    const r=ref(st,`voice/${rk()}/${Date.now()}_${me}.${ext}`);
+    await uploadBytes(r,blob,{contentType:blob.type||'audio/mp4'});
+    await send({voice:await getDownloadURL(r)});
+    $('#wt-sub').textContent='送信完了！相手の画面で自動再生されます';
+  }catch(x){alert('音声送信失敗: '+x.message);$('#wt-sub').textContent='下のボタンを押して話すと自動再生されます'}
+}
+
+$('#wt-ptt').onclick=async()=>{
+  // HTTPSかつPCブラウザ等でMediaRecorderが使える場合はその場で録音
+  if(location.protocol!=='file:'&&navigator.mediaDevices?.getUserMedia&&window.MediaRecorder){
+    if(wtState.rec){wtState.rec.stop();return;}
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      const rec=new MediaRecorder(stream);wtState.rec=rec;wtState.chunks=[];
+      rec.ondataavailable=e=>{if(e.data.size)wtState.chunks.push(e.data)};
+      rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());wtState.rec=null;$('#wt-ptt').classList.remove('rec');$('#wt-ptt').textContent='🎙️ 録音して話す';uploadVoiceBlob(new Blob(wtState.chunks,{type:rec.mimeType||'audio/webm'}),'webm')};
+      rec.start();$('#wt-ptt').classList.add('rec');$('#wt-ptt').textContent='⏹ 録音中... タップで送信';
+      return;
+    }catch(e){}
+  }
+  // iPad file:// ではOS標準マイク録音ピッカーを起動
+  $('#wt-file').click();
+};
+$('#wt-file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const ext=(f.name.split('.').pop()||'m4a').toLowerCase();
+  await uploadVoiceBlob(f,ext);
+};
 </script></body></html>
