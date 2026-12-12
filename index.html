@@ -119,7 +119,7 @@ h3{padding:14px 16px 4px;font-size:12px;letter-spacing:.05em;color:var(--d)}.set
     <div class="rh-acts"><button id="btn-party-info" hidden title="パーティー管理">👥</button><button id="btn-call" title="トランシーバー通話">📻 通話</button></div>
   </div>
   <div id="wt-deck" hidden>
-    <div class="wt-status"><b id="wt-title">📻 トランシーバー通話中（自動再生ON）</b><small id="wt-sub">下のボタンを押して話すと相手の端末で自動再生されます（最大20秒）</small></div>
+    <div class="wt-status"><b id="wt-title">📻 トランシーバー通話中（自動再生ON）</b><small id="wt-sub">音声は3時間/30件超・文字と画像は1ヶ月で自動削除されます</small></div>
     <div class="wt-actions"><button id="wt-ptt" class="wt-ptt">🎙️ 録音して話す</button><button id="wt-end" class="wt-end">📵 終了</button></div>
   </div>
   <div id="msgs"></div>
@@ -137,7 +137,7 @@ h3{padding:14px 16px 4px;font-size:12px;letter-spacing:.05em;color:var(--d)}.set
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInAnonymously,signOut}from"https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
-import{getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,collection,query,where,orderBy,limitToLast,onSnapshot,addDoc,serverTimestamp,runTransaction,increment,arrayUnion,arrayRemove}from"https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+import{getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,collection,query,where,orderBy,limit,limitToLast,onSnapshot,addDoc,serverTimestamp,runTransaction,increment,arrayUnion,arrayRemove}from"https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 const firebaseConfig={apiKey:"AIzaSyCi2I-hWW7O-7fZaWiWuEvyI7pjdiZfL84",authDomain:"chat-app-18ea4.firebaseapp.com",projectId:"chat-app-18ea4",storageBucket:"chat-app-18ea4.firebasestorage.app",messagingSenderId:"87827193089",appId:"1:87827193089:web:9102c41d3fae502e738f00"};
 
@@ -162,6 +162,47 @@ const rk=()=>cur.kind=='g'?'apple':cur.id;
 const rp=()=>cur.kind=='g'?['servers','apple','messages']:cur.kind=='p'?['parties',cur.id,'messages']:['directMessages',cur.id,'messages'];
 const ML=()=>(cur.kind=='g'?G:RM).filter(m=>!B.has(m.from));
 const claim=(uid,h,old)=>runTransaction(db,async t=>{const r=doc(db,'userIds',h);const s=await t.get(r);if(s.exists()&&s.data().uid!=uid)throw Error('そのユーザーIDは既に使われています');if(!s.exists())t.set(r,{uid});if(old)t.delete(doc(db,'userIds',old))});
+
+// ---- 自動削除（音声：3時間または30件超 / 文字・画像：1ヶ月経過で古い順に削除） ----
+const deletedMsgIds=new Set();
+const VOICE_MAX_AGE=3*60*60*1000;
+const VOICE_MAX_COUNT=30;
+const MSG_MAX_AGE=30*24*60*60*1000;
+
+function cleanOldMessages(list,basePath){
+  if(!list.length)return;
+  const now=Date.now();
+  const voices=list.filter(m=>m.voice&&m.id);
+  const overCount=voices.length>VOICE_MAX_COUNT?new Set(voices.slice(0,voices.length-VOICE_MAX_COUNT).map(m=>m.id)):new Set();
+  list.forEach(m=>{
+    if(!m.id||deletedMsgIds.has(m.id))return;
+    const age=m.at?.toMillis?(now-m.at.toMillis()):0;
+    const shouldDelete=m.voice?(age>=VOICE_MAX_AGE||overCount.has(m.id)):(age>=MSG_MAX_AGE);
+    if(shouldDelete){
+      deletedMsgIds.add(m.id);
+      const delay=m.from===me?0:600+Math.random()*2000;
+      setTimeout(()=>{
+        deleteDoc(doc(db,...basePath,m.id)).catch(()=>deletedMsgIds.delete(m.id));
+      },delay);
+    }
+  });
+}
+
+const deepCleanedRooms=new Set();
+async function deepCleanOldMessages(roomKey,basePath){
+  if(deepCleanedRooms.has(roomKey))return;
+  deepCleanedRooms.add(roomKey);
+  try{
+    const cutoff=new Date(Date.now()-MSG_MAX_AGE);
+    const snap=await getDocs(query(collection(db,...basePath),where('at','<',cutoff),limit(25)));
+    for(const d of snap.docs){
+      if(!deletedMsgIds.has(d.id)){
+        deletedMsgIds.add(d.id);
+        await deleteDoc(d.ref).catch(()=>deletedMsgIds.delete(d.id));
+      }
+    }
+  }catch(e){}
+}
 
 // パスワード表示切替
 document.addEventListener('click',e=>{const b=e.target.closest('[data-eye]');if(!b)return;const inp=$('#'+b.dataset.eye);if(inp)inp.type=inp.type=='password'?'text':'password'});
@@ -240,14 +281,21 @@ function start(){
   L(query(C(db,'parties'),where('members','array-contains',me)),s=>{PT={};s.forEach(d=>PT[d.id]=d.data());checkIncomingCalls();draw()});
   L(query(C(db,'servers','apple','messages'),orderBy('at'),limitToLast(200)),s=>{
     G=s.docs.map(d=>({id:d.id,...d.data()}));
+    cleanOldMessages(G,['servers','apple','messages']);
+    deepCleanOldMessages('apple',['servers','apple','messages']);
     if(cur?.kind=='g'){markRead();checkAutoPlayVoice(G);}
     draw();
   });
 
+  const cleanTimer=setInterval(()=>{
+    cleanOldMessages(G,['servers','apple','messages']);
+    if(cur&&(cur.kind=='d'||cur.kind=='p'))cleanOldMessages(RM,rp());
+  },60000);
+
   const id=me,w=o=>setDoc(doc(db,'presence',id),{online:o,last:serverTimestamp()}).catch(()=>{});w(true);
   const i=setInterval(()=>document.visibilityState=='visible'&&w(true),30000),v=()=>w(document.visibilityState=='visible'),h=()=>{w(false);stopWT()};
   document.addEventListener('visibilitychange',v);addEventListener('pagehide',h);
-  unsubs.push(()=>{clearInterval(i);document.removeEventListener('visibilitychange',v);removeEventListener('pagehide',h)});
+  unsubs.push(()=>{clearInterval(i);clearInterval(cleanTimer);document.removeEventListener('visibilitychange',v);removeEventListener('pagehide',h)});
 }
 
 // ---- ホーム画面 ----
@@ -425,8 +473,12 @@ function openRoom(r){
   if(wtState.active&&wtState.roomId!==rk())stopWT();
   $('#wt-deck').hidden=!(wtState.active&&wtState.roomId===rk());
   if(r.kind=='d'||r.kind=='p'){
-    ru.push(onSnapshot(query(collection(db,...rp()),orderBy('at'),limitToLast(200)),s=>{
-      RM=s.docs.map(d=>({id:d.id,...d.data()}));markRead();checkAutoPlayVoice(RM);renderRoom();
+    const path=rp(),roomKey=rk();
+    deepCleanOldMessages(roomKey,path);
+    ru.push(onSnapshot(query(collection(db,...path),orderBy('at'),limitToLast(200)),s=>{
+      RM=s.docs.map(d=>({id:d.id,...d.data()}));
+      cleanOldMessages(RM,path);
+      markRead();checkAutoPlayVoice(RM);renderRoom();
     },console.error));
   }
   ru.push(onSnapshot(query(collection(db,'typingStatus'),where('room','==',rk())),s=>{TY={};s.forEach(d=>{const x=d.data();if(x.uid!=me)TY[x.uid]=x.at});typing()}));
@@ -594,7 +646,7 @@ async function sendVoiceBlob(blob){
   try{
     const{url,sec}=await audioBlobToDataUrl(blob);
     await send({voice:url,sec});
-    $('#wt-sub').textContent='送信完了！相手の画面で自動再生されます';
+    $('#wt-sub').textContent='送信完了！（3時間または30件超で自動削除されます）';
   }catch(x){alert('音声送信失敗: '+x.message);$('#wt-sub').textContent='下のボタンを押して話すと自動再生されます'}
 }
 
