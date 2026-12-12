@@ -457,7 +457,7 @@ const typing=()=>{const n=Object.entries(TY).filter(([,a])=>Date.now()-a<5000).m
 $('#img').onclick=()=>$('#file').click();
 $('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type))return alert('JPEG/PNG/WebP/GIFのみ送信できます');try{const r=ref(st,`chat/${rk()}/${Date.now()}_${me}`);await uploadBytes(r,f,{contentType:f.type});send({img:await getDownloadURL(r)})}catch(x){alert('アップロード失敗: '+x.message)}};
 
-// ---- iPad file:// 対応トランシーバー通話 ----
+// ---- Windows＆iPad file:// 対応トランシーバー通話 ----
 const wtState={active:false,roomId:null,roomKind:null,hb:null,joinedAt:0,rec:null,chunks:[]};
 const playedIds=new Set();let dismissedRings=new Set(),ringTimer=null,incoming=null;
 const isCallActive=d=>!!d?.callActive&&(Date.now()-(d.callAt?.toMillis?.()??d.callHb??0))<40000;
@@ -494,7 +494,6 @@ async function setCallFlag(rId,kind,active){
 }
 function startWT(){
   if(!cur)return;
-  // iPad Safariの自動再生制限をユーザー操作の瞬間に解除
   const p=$('#wt-player');p.src='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';p.play().catch(()=>{});
   wtState.active=true;wtState.roomId=rk();wtState.roomKind=cur.kind;wtState.joinedAt=Date.now();
   setCallFlag(wtState.roomId,wtState.roomKind,true);
@@ -527,8 +526,8 @@ async function uploadVoiceBlob(blob,ext){
 }
 
 $('#wt-ptt').onclick=async()=>{
-  // HTTPSかつPCブラウザ等でMediaRecorderが使える場合はその場で録音
-  if(location.protocol!=='file:'&&navigator.mediaDevices?.getUserMedia&&window.MediaRecorder){
+  // Windowsのfile://やPCブラウザ等でMediaRecorderが使える場合はその場で直接録音
+  if(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder){
     if(wtState.rec){wtState.rec.stop();return;}
     try{
       const stream=await navigator.mediaDevices.getUserMedia({audio:true});
